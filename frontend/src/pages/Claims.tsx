@@ -19,7 +19,7 @@ export default function Claims() {
   if (loading) return <Loading />;
   return (
     <div>
-      <PageTitle title="Warranty claims" sub="Rule-based eligibility. A human approves or rejects — no AI authorisation." />
+      <PageTitle title="Warranty claims" sub="Rule-based eligibility. A human approves or rejects every claim." />
       {err && <ErrorBox msg={err} />}
       {claims.length === 0 ? <Empty text="No claims yet." /> : (
         <div className="card overflow-x-auto"><table className="w-full text-sm">

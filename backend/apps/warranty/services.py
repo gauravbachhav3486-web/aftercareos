@@ -8,7 +8,7 @@ def add_months(d, months):
 
 
 def compute_entitlement(registration, on_date=None):
-    """Deterministic warranty entitlement. No AI, no side effects."""
+    """Deterministic warranty entitlement. Pure function, no side effects."""
     on_date = on_date or date.today()
     policy = registration.policy
     if not policy:

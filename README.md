@@ -86,7 +86,7 @@ backend/
 
 **Design principles**
 - Tenant isolation enforced at the ORM layer — never trust a client-supplied organization ID.
-- Warranty entitlement is a pure, deterministic function — no AI authorises claims.
+- Warranty entitlement is a pure, deterministic function — claims are decided by explicit rules, never by guesswork.
 - Status transitions are a server-side state machine, not UI logic.
 - Audit log is append-only and written in the same transaction as the state change.
 - Billing and notification channels sit behind interfaces so Razorpay/Stripe and WhatsApp can be added later without touching business logic.
