@@ -1,8 +1,8 @@
 # Contributing to AftercareOS
 
-Maintained by Gaurav Bachhav.
+Author and maintainer: Gaurav Bachhav.
 
-Thanks for your interest! This project is an early-stage MVP.
+This project is an early-stage MVP.
 
 ## Getting started
 1. Fork the repo and create a branch: `git checkout -b feature/your-feature`
