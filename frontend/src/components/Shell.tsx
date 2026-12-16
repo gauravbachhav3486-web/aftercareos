@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Package, ShieldCheck, ClipboardList, FileCheck2, Wrench, Store, Building2, Users,
-  BarChart3, Bell, Settings, CreditCard, LogOut, Menu, X, UserCircle2, ScrollText, Globe,
+  BarChart3, Bell, Settings, CreditCard, LogOut, Menu, X, UserCircle2, ScrollText, Globe, BookOpen,
 } from "lucide-react";
 import { api, clearToken } from "../api";
 import type { Me } from "../types";
 import Logo from "./Logo";
+import Onboarding from "./Onboarding";
 
 type Item = { to: string; label: string; icon: any };
 
@@ -25,6 +26,7 @@ const NAV: Record<string, Item[]> = {
     { to: "/app/notifications", label: "Notifications", icon: Bell },
     { to: "/app/billing", label: "Billing", icon: CreditCard },
     { to: "/app/settings", label: "Settings", icon: Settings },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
   org_admin: [
     { to: "/app", label: "Dashboard", icon: LayoutDashboard },
@@ -40,6 +42,7 @@ const NAV: Record<string, Item[]> = {
     { to: "/app/notifications", label: "Notifications", icon: Bell },
     { to: "/app/billing", label: "Billing", icon: CreditCard },
     { to: "/app/settings", label: "Settings", icon: Settings },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
   service_manager: [
     { to: "/app", label: "Dashboard", icon: LayoutDashboard },
@@ -50,18 +53,21 @@ const NAV: Record<string, Item[]> = {
     { to: "/app/technicians", label: "Technicians", icon: Building2 },
     { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
     { to: "/app/notifications", label: "Notifications", icon: Bell },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
   dealer: [
     { to: "/app", label: "Dashboard", icon: LayoutDashboard },
     { to: "/app/requests", label: "My Requests", icon: ClipboardList },
     { to: "/app/claims", label: "My Claims", icon: FileCheck2 },
     { to: "/app/notifications", label: "Notifications", icon: Bell },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
   technician: [
     { to: "/app", label: "My Jobs", icon: LayoutDashboard },
     { to: "/app/requests", label: "Assigned Requests", icon: ClipboardList },
     { to: "/app/repairs", label: "My Repairs", icon: Wrench },
     { to: "/app/notifications", label: "Notifications", icon: Bell },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
   customer: [
     { to: "/app", label: "My Dashboard", icon: LayoutDashboard },
@@ -70,6 +76,7 @@ const NAV: Record<string, Item[]> = {
     { to: "/app/repairs", label: "Repair Progress", icon: Wrench },
     { to: "/app/notifications", label: "Notifications", icon: Bell },
     { to: "/app/profile", label: "Profile", icon: UserCircle2 },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
   super_admin: [
     { to: "/app", label: "Platform Overview", icon: LayoutDashboard },
@@ -77,6 +84,7 @@ const NAV: Record<string, Item[]> = {
     { to: "/app/platform-users", label: "User Accounts", icon: Users },
     { to: "/app/audit", label: "Audit Logs", icon: ScrollText },
     { to: "/app/notifications", label: "Notifications", icon: Bell },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
 };
 
@@ -157,6 +165,7 @@ export default function Shell({ me, children }: { me: Me; children: React.ReactN
         </header>
         <main className="flex-1 p-4 md:p-8 max-w-[1400px] w-full mx-auto">
           {children}
+          <Onboarding me={me} />
           <footer className="mt-10 pt-4 border-t border-slate-200 text-xs text-slate-400 flex flex-wrap justify-between gap-2">
             <span>AftercareOS — Engineered by Gaurav Bachhav</span>
             <Link to="/" className="inline-flex items-center gap-1 hover:text-teal"><Globe size={12} /> Public website</Link>

@@ -14,7 +14,7 @@ export function PageTitle({ title, sub, actions }: { title: string; sub?: string
 export function Loading() { return <div className="animate-pulse space-y-3"><div className="h-8 bg-slate-200 rounded w-1/3" /><div className="h-24 bg-slate-200 rounded" /></div>; }
 export function Empty({ text }: { text: string }) { return <div className="card p-8 text-center text-slate-500 text-sm">{text}</div>; }
 export function ErrorBox({ msg }: { msg: string }) { return <div className="rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm p-3 mb-4">{msg}</div>; }
-export function StatCard({ label, value, hint, icon, tone = "teal" }: { label: string; value: ReactNode; hint?: string; icon?: ReactNode; tone?: "teal" | "navy" | "amber" | "red" | "blue" }) {
+export function StatCard({ label, value, hint, icon, tone = "teal", info }: { label: string; value: ReactNode; hint?: string; icon?: ReactNode; tone?: "teal" | "navy" | "amber" | "red" | "blue"; info?: string }) {
   const tones: Record<string, string> = {
     teal: "bg-teal/10 text-teal", navy: "bg-navy/10 text-navy", amber: "bg-amber-100 text-amber-700",
     red: "bg-red-100 text-red-600", blue: "bg-blue-100 text-blue-700",
@@ -23,7 +23,7 @@ export function StatCard({ label, value, hint, icon, tone = "teal" }: { label: s
     <div className="card p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{label}</div>
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1">{label}{info && <span title={info} aria-label={info} className="cursor-help text-slate-400 hover:text-teal normal-case font-normal">ⓘ</span>}</div>
           <div className="text-2xl font-bold text-navy mt-1 truncate">{value}</div>
           {hint && <div className="text-xs text-slate-500 mt-0.5">{hint}</div>}
         </div>

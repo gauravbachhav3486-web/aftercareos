@@ -22,16 +22,16 @@ function OrgDashboard({ me }: { me: Me }) {
     <div>
       <PageTitle title={`Welcome back${me.first_name ? ", " + me.first_name : ""}`} sub={`${me.organization_name} · live numbers from your database`} />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total products" value={data.total_products} hint={`${data.total_units} serials in registry`} icon={<Package size={18} />} />
-        <StatCard label="Registered customers" value={data.customers} icon={<Users size={18} />} tone="blue" />
-        <StatCard label="Active warranties" value={data.active_warranties} hint={`${data.expired_warranties} expired`} icon={<ShieldCheck size={18} />} />
-        <StatCard label="Service requests" value={data.total_requests} hint={`${data.open_requests} open`} icon={<ClipboardList size={18} />} tone="amber" />
+        <StatCard label="Total products" info="Number of product models in your catalogue. The hint shows serial numbers in the registry." value={data.total_products} hint={`${data.total_units} serials in registry`} icon={<Package size={18} />} />
+        <StatCard label="Registered customers" info="Customer records in your organization." value={data.customers} icon={<Users size={18} />} tone="blue" />
+        <StatCard label="Active warranties" info="Warranty registrations whose expiry date is in the future. Hint shows expired count." value={data.active_warranties} hint={`${data.expired_warranties} expired`} icon={<ShieldCheck size={18} />} />
+        <StatCard label="Service requests" info="Total service requests. Hint shows open requests (not closed, cancelled or rejected)." value={data.total_requests} hint={`${data.open_requests} open`} icon={<ClipboardList size={18} />} tone="amber" />
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
-        <StatCard label="Pending claims" value={data.pending_claims} icon={<FileCheck2 size={18} />} tone="amber" />
-        <StatCard label="Completed repairs" value={data.completed_repairs} icon={<Wrench size={18} />} />
-        <StatCard label="Dealers" value={data.dealers} icon={<Store size={18} />} tone="blue" />
-        <StatCard label="Technicians" value={data.technicians} icon={<Building2 size={18} />} tone="navy" />
+        <StatCard label="Pending claims" info="Warranty claims waiting for a decision." value={data.pending_claims} icon={<FileCheck2 size={18} />} tone="amber" />
+        <StatCard label="Completed repairs" info="Repairs with status completed." value={data.completed_repairs} icon={<Wrench size={18} />} />
+        <StatCard label="Dealers" info="Dealer records in your organization." value={data.dealers} icon={<Store size={18} />} tone="blue" />
+        <StatCard label="Technicians" info="Technician records in your organization." value={data.technicians} icon={<Building2 size={18} />} tone="navy" />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-4 mt-6">
@@ -148,10 +148,10 @@ function ManagerDashboard({ me }: { me: Me }) {
     <div>
       <PageTitle title="Service Manager dashboard" sub={`${me.organization_name} · triage, assign and track every request`} />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Open requests" value={data.open_requests} icon={<ClipboardList size={18} />} tone="amber" />
-        <StatCard label="Pending claims" value={data.pending_claims} icon={<FileCheck2 size={18} />} tone="amber" />
-        <StatCard label="In progress" value={reqs.filter((r) => ["assigned", "in_progress", "waiting_parts", "waiting_customer"].includes(r.status)).length} icon={<Wrench size={18} />} tone="blue" />
-        <StatCard label="Avg resolution" value={data.avg_resolution_days != null ? `${data.avg_resolution_days}d` : "—"} icon={<TrendingUp size={18} />} />
+        <StatCard label="Open requests" info="Requests not in closed, cancelled or rejected status." value={data.open_requests} icon={<ClipboardList size={18} />} tone="amber" />
+        <StatCard label="Pending claims" info="Warranty claims waiting for a decision." value={data.pending_claims} icon={<FileCheck2 size={18} />} tone="amber" />
+        <StatCard label="In progress" info="Requests in assigned, in_progress, waiting_parts or waiting_customer status." value={reqs.filter((r) => ["assigned", "in_progress", "waiting_parts", "waiting_customer"].includes(r.status)).length} icon={<Wrench size={18} />} tone="blue" />
+        <StatCard label="Avg resolution" info="Average days from request creation to resolution, from resolved requests." value={data.avg_resolution_days != null ? `${data.avg_resolution_days}d` : "—"} icon={<TrendingUp size={18} />} />
       </div>
       <div className="grid lg:grid-cols-3 gap-4 mt-6">
         <div className="card p-5">
@@ -217,10 +217,10 @@ function DealerDashboard({ me }: { me: Me }) {
     <div>
       <PageTitle title="Dealer dashboard" sub={`${me.organization_name} · your customers, requests and claims`} />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="My requests" value={reqs.length} icon={<ClipboardList size={18} />} />
-        <StatCard label="Open" value={reqs.filter((r) => !["closed", "rejected", "cancelled"].includes(r.status)).length} icon={<AlertCircle size={18} />} tone="amber" />
-        <StatCard label="My claims" value={claims.length} icon={<FileCheck2 size={18} />} tone="blue" />
-        <StatCard label="Approved claims" value={claims.filter((c) => c.decision === "approved").length} icon={<CheckCircle2 size={18} />} />
+        <StatCard label="My requests" info="Requests linked to your dealer record." value={reqs.length} icon={<ClipboardList size={18} />} />
+        <StatCard label="Open" info="Requests not closed, rejected or cancelled." value={reqs.filter((r) => !["closed", "rejected", "cancelled"].includes(r.status)).length} icon={<AlertCircle size={18} />} tone="amber" />
+        <StatCard label="My claims" info="Claims linked to your requests." value={claims.length} icon={<FileCheck2 size={18} />} tone="blue" />
+        <StatCard label="Approved claims" info="Claims with decision approved." value={claims.filter((c) => c.decision === "approved").length} icon={<CheckCircle2 size={18} />} />
       </div>
       <div className="grid lg:grid-cols-2 gap-4 mt-6">
         <div className="card p-5">
@@ -259,10 +259,10 @@ function TechnicianDashboard({ me }: { me: Me }) {
     <div>
       <PageTitle title="My jobs" sub={`${me.organization_name} · only work assigned to you`} />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Assigned" value={reqs.length} icon={<ClipboardList size={18} />} />
-        <StatCard label="In progress" value={active.length} icon={<Wrench size={18} />} tone="amber" />
-        <StatCard label="Repairs completed" value={repairs.filter((r) => r.status === "completed").length} icon={<CheckCircle2 size={18} />} />
-        <StatCard label="Total repairs" value={repairs.length} icon={<Package size={18} />} tone="blue" />
+        <StatCard label="Assigned" info="All requests assigned to you." value={reqs.length} icon={<ClipboardList size={18} />} />
+        <StatCard label="In progress" info="Requests in assigned, in_progress, waiting_parts or waiting_customer status." value={active.length} icon={<Wrench size={18} />} tone="amber" />
+        <StatCard label="Repairs completed" info="Your repairs with status completed." value={repairs.filter((r) => r.status === "completed").length} icon={<CheckCircle2 size={18} />} />
+        <StatCard label="Total repairs" info="All repairs assigned to you." value={repairs.length} icon={<Package size={18} />} tone="blue" />
       </div>
       <div className="card p-5 mt-6">
         <div className="flex items-center justify-between mb-3"><h3 className="font-semibold text-navy">Today's work</h3><Link to="/app/requests" className="link text-xs">View all →</Link></div>
@@ -294,10 +294,10 @@ function CustomerDashboard({ me }: { me: Me }) {
     <div>
       <PageTitle title={`Hello${me.first_name ? ", " + me.first_name : ""}`} sub="Your products, warranty status and service requests" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="My products" value={products.length} icon={<Package size={18} />} />
-        <StatCard label="Active warranties" value={active.length} icon={<ShieldCheck size={18} />} />
-        <StatCard label="My requests" value={reqs.length} icon={<ClipboardList size={18} />} tone="blue" />
-        <StatCard label="Open requests" value={reqs.filter((r) => !["closed", "rejected", "cancelled", "resolved"].includes(r.status)).length} icon={<Wrench size={18} />} tone="amber" />
+        <StatCard label="My products" info="Serial numbers registered to your account." value={products.length} icon={<Package size={18} />} />
+        <StatCard label="Active warranties" info="Warranty registrations whose expiry date is in the future. Hint shows expired count." value={active.length} icon={<ShieldCheck size={18} />} />
+        <StatCard label="My requests" info="Requests linked to your dealer record." value={reqs.length} icon={<ClipboardList size={18} />} tone="blue" />
+        <StatCard label="Open requests" info="Requests not in closed, cancelled or rejected status." value={reqs.filter((r) => !["closed", "rejected", "cancelled", "resolved"].includes(r.status)).length} icon={<Wrench size={18} />} tone="amber" />
       </div>
       <div className="grid lg:grid-cols-2 gap-4 mt-6">
         <div className="card p-5">
@@ -334,15 +334,15 @@ function SuperAdminDashboard({ me }: { me: Me }) {
     <div>
       <PageTitle title="Platform overview" sub="Organizations, accounts and platform-wide activity" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total organizations" value={data.total_organizations} icon={<Building2 size={18} />} />
-        <StatCard label="Active organizations" value={data.active_organizations} icon={<CheckCircle2 size={18} />} />
-        <StatCard label="Total users" value={data.total_users} icon={<Users size={18} />} tone="blue" />
-        <StatCard label="Suspended" value={data.suspended_organizations} icon={<AlertCircle size={18} />} tone="red" />
+        <StatCard label="Total organizations" info="All organizations on the platform." value={data.total_organizations} icon={<Building2 size={18} />} />
+        <StatCard label="Active organizations" info="Organizations with active subscription status." value={data.active_organizations} icon={<CheckCircle2 size={18} />} />
+        <StatCard label="Total users" info="All user accounts on the platform." value={data.total_users} icon={<Users size={18} />} tone="blue" />
+        <StatCard label="Suspended" info="Organizations with suspended subscription status." value={data.suspended_organizations} icon={<AlertCircle size={18} />} tone="red" />
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-        <StatCard label="Service requests" value={data.total_requests} icon={<ClipboardList size={18} />} tone="amber" />
-        <StatCard label="Warranty claims" value={data.total_claims} icon={<FileCheck2 size={18} />} tone="amber" />
-        <StatCard label="Registered products" value={data.total_products} icon={<Package size={18} />} />
+        <StatCard label="Service requests" info="Total service requests. Hint shows open requests (not closed, cancelled or rejected)." value={data.total_requests} icon={<ClipboardList size={18} />} tone="amber" />
+        <StatCard label="Warranty claims" info="Warranty claims across the platform." value={data.total_claims} icon={<FileCheck2 size={18} />} tone="amber" />
+        <StatCard label="Registered products" info="Product models registered across the platform." value={data.total_products} icon={<Package size={18} />} />
       </div>
       <div className="grid lg:grid-cols-2 gap-4 mt-6">
         <div className="card p-5">
