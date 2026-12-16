@@ -8,7 +8,7 @@ from apps.accounts.models import Organization, User
 from apps.billing.models import Invoice, Plan, Subscription
 from apps.catalog.models import ProductCategory, ProductModel, ProductUnit
 from apps.claims.models import Claim
-from apps.network.models import Dealer, ServiceCentre, Technician
+from apps.network.models import Assignment, Dealer, ServiceCentre, Technician
 from apps.service.models import Customer, RequestEvent, ServiceRequest
 from apps.warranty.models import Registration, WarrantyPolicy, WarrantyRule
 
@@ -79,6 +79,10 @@ class Command(BaseCommand):
                 Claim.objects.create(organization=org, ref_no=f"CL-2026-{i+1:06d}", request=req,
                                      decision="pending" if i == 0 else ("approved" if i == 1 else "rejected"),
                                      decision_type="repair" if i == 1 else "", reason="" if i != 2 else "Physical damage not covered")
+            # Assign the technician to the requests that are already in the field,
+            # so the technician login has real work to see and update.
+            if st in ("assigned", "in_progress", "waiting_parts", "resolved", "closed"):
+                Assignment.objects.create(request=req, service_centre=centre, technician=tech, assigned_by=manager)
 
         self.stdout.write(self.style.SUCCESS("Seeded synthetic demo data."))
         self.stdout.write("Login: owner@aquapure.example / Demo@12345 (and admin/manager/dealer/tech/customer @aquapure.example)")
