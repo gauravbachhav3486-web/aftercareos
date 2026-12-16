@@ -1,3 +1,9 @@
+databases:
+  - name: aftercareos-db
+    plan: free
+    databaseName: aftercareos
+    user: aftercareos
+
 services:
   - type: web
     name: aftercareos
@@ -6,23 +12,34 @@ services:
     branch: main
     rootDir: backend
     buildCommand: pip install -r requirements.txt && cd ../frontend && npm install && npm run build
-    startCommand: python manage.py migrate && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    startCommand: python manage.py migrate && python manage.py collectstatic --noinput && python manage.py seed_demo && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_DEBUG
         value: "False"
       - key: DJANGO_ALLOWED_HOSTS
-        sync: false
-      - key: CORS_ALLOWED_ORIGINS
-        sync: false
+        fromService:
+          type: web
+          name: aftercareos
+          property: host
       - key: POSTGRES_DB
-        sync: false
+        fromDatabase:
+          name: aftercareos-db
+          property: database
       - key: POSTGRES_USER
-        sync: false
+        fromDatabase:
+          name: aftercareos-db
+          property: user
       - key: POSTGRES_PASSWORD
-        sync: false
+        fromDatabase:
+          name: aftercareos-db
+          property: password
       - key: POSTGRES_HOST
-        sync: false
+        fromDatabase:
+          name: aftercareos-db
+          property: host
       - key: POSTGRES_PORT
-        value: "5432"
+        fromDatabase:
+          name: aftercareos-db
+          property: port
