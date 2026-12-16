@@ -144,6 +144,20 @@ cd frontend && npm run build
 
 ---
 
+## Deploy on Render
+
+1. Create a **PostgreSQL** service on Render and copy its internal host, database, user and password.
+2. Create a **Web Service** from this repo with:
+   - **Root Directory:** `backend`
+   - **Build Command:** `pip install -r requirements.txt && cd ../frontend && npm install && npm run build`
+   - **Start Command:** `python manage.py migrate && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
+3. Set environment variables: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=<your-service>.onrender.com`, `CORS_ALLOWED_ORIGINS=https://<your-service>.onrender.com`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT=5432`.
+4. Optional: run `python manage.py seed_demo` once from the Render shell to load synthetic demo data.
+
+`render.yaml` in the repo root describes the same service. Static files are served by WhiteNoise; uploaded media is served from `/media/` by Django.
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
