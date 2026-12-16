@@ -1,0 +1,10 @@
+{
+  "name": "AftercareOS",
+  "short_name": "AftercareOS",
+  "description": "After-sales service & warranty management",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#142D4E",
+  "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

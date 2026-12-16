@@ -1,55 +1,168 @@
+import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { clearToken } from "../api";
+import {
+  LayoutDashboard, Package, ShieldCheck, ClipboardList, FileCheck2, Wrench, Store, Building2, Users,
+  BarChart3, Bell, Settings, CreditCard, LogOut, Menu, X, UserCircle2, ScrollText, Globe,
+} from "lucide-react";
+import { api, clearToken } from "../api";
 import type { Me } from "../types";
+import Logo from "./Logo";
 
-const NAV: Record<string, { to: string; label: string }[]> = {
+type Item = { to: string; label: string; icon: any };
+
+const NAV: Record<string, Item[]> = {
   org_owner: [
-    { to: "/app", label: "Dashboard" }, { to: "/app/products", label: "Products" }, { to: "/app/warranty", label: "Warranty" },
-    { to: "/app/requests", label: "Service requests" }, { to: "/app/claims", label: "Claims" }, { to: "/app/network", label: "Dealers & centres" },
-    { to: "/app/analytics", label: "Analytics" }, { to: "/app/billing", label: "Billing" }, { to: "/app/settings", label: "Settings" },
+    { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/app/products", label: "Products", icon: Package },
+    { to: "/app/customers", label: "Customers", icon: Users },
+    { to: "/app/warranty", label: "Warranty", icon: ShieldCheck },
+    { to: "/app/requests", label: "Service Requests", icon: ClipboardList },
+    { to: "/app/claims", label: "Warranty Claims", icon: FileCheck2 },
+    { to: "/app/repairs", label: "Repairs", icon: Wrench },
+    { to: "/app/network", label: "Dealers & Centres", icon: Store },
+    { to: "/app/technicians", label: "Technicians", icon: Building2 },
+    { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
+    { to: "/app/billing", label: "Billing", icon: CreditCard },
+    { to: "/app/settings", label: "Settings", icon: Settings },
   ],
   org_admin: [
-    { to: "/app", label: "Dashboard" }, { to: "/app/products", label: "Products" }, { to: "/app/warranty", label: "Warranty" },
-    { to: "/app/requests", label: "Service requests" }, { to: "/app/claims", label: "Claims" }, { to: "/app/network", label: "Dealers & centres" },
-    { to: "/app/analytics", label: "Analytics" }, { to: "/app/billing", label: "Billing" }, { to: "/app/settings", label: "Settings" },
+    { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/app/products", label: "Products", icon: Package },
+    { to: "/app/customers", label: "Customers", icon: Users },
+    { to: "/app/warranty", label: "Warranty", icon: ShieldCheck },
+    { to: "/app/requests", label: "Service Requests", icon: ClipboardList },
+    { to: "/app/claims", label: "Warranty Claims", icon: FileCheck2 },
+    { to: "/app/repairs", label: "Repairs", icon: Wrench },
+    { to: "/app/network", label: "Dealers & Centres", icon: Store },
+    { to: "/app/technicians", label: "Technicians", icon: Building2 },
+    { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
+    { to: "/app/billing", label: "Billing", icon: CreditCard },
+    { to: "/app/settings", label: "Settings", icon: Settings },
   ],
   service_manager: [
-    { to: "/app", label: "Dashboard" }, { to: "/app/requests", label: "Service requests" }, { to: "/app/claims", label: "Claims" },
-    { to: "/app/network", label: "Dealers & centres" }, { to: "/app/analytics", label: "Analytics" },
+    { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/app/requests", label: "Service Requests", icon: ClipboardList },
+    { to: "/app/claims", label: "Warranty Claims", icon: FileCheck2 },
+    { to: "/app/repairs", label: "Repairs", icon: Wrench },
+    { to: "/app/network", label: "Dealers & Centres", icon: Store },
+    { to: "/app/technicians", label: "Technicians", icon: Building2 },
+    { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
   ],
-  dealer: [{ to: "/app", label: "Dealer dashboard" }, { to: "/app/requests", label: "My requests" }, { to: "/app/claims", label: "My claims" }],
-  technician: [{ to: "/app", label: "My jobs" }, { to: "/app/requests", label: "Assigned requests" }],
-  customer: [{ to: "/app", label: "My dashboard" }, { to: "/app/requests", label: "My requests" }],
-  super_admin: [{ to: "/app", label: "Platform overview" }, { to: "/app/settings", label: "Organizations" }],
+  dealer: [
+    { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/app/requests", label: "My Requests", icon: ClipboardList },
+    { to: "/app/claims", label: "My Claims", icon: FileCheck2 },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
+  ],
+  technician: [
+    { to: "/app", label: "My Jobs", icon: LayoutDashboard },
+    { to: "/app/requests", label: "Assigned Requests", icon: ClipboardList },
+    { to: "/app/repairs", label: "My Repairs", icon: Wrench },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
+  ],
+  customer: [
+    { to: "/app", label: "My Dashboard", icon: LayoutDashboard },
+    { to: "/app/my-products", label: "My Products", icon: Package },
+    { to: "/app/requests", label: "My Requests", icon: ClipboardList },
+    { to: "/app/repairs", label: "Repair Progress", icon: Wrench },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
+    { to: "/app/profile", label: "Profile", icon: UserCircle2 },
+  ],
+  super_admin: [
+    { to: "/app", label: "Platform Overview", icon: LayoutDashboard },
+    { to: "/app/organizations", label: "Organizations", icon: Building2 },
+    { to: "/app/platform-users", label: "User Accounts", icon: Users },
+    { to: "/app/audit", label: "Audit Logs", icon: ScrollText },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
+  ],
+};
+
+const ROLE_LABEL: Record<string, string> = {
+  super_admin: "Platform Super Admin", org_owner: "Organization Owner", org_admin: "Organization Admin",
+  service_manager: "Service Manager", dealer: "Dealer", technician: "Technician", customer: "Customer",
 };
 
 export default function Shell({ me, children }: { me: Me; children: React.ReactNode }) {
   const nav = useNavigate();
   const items = NAV[me.role] || NAV.customer;
-  return (
-    <div className="min-h-screen flex flex-col md:flex-row">
-      <aside className="md:w-60 bg-navy text-white md:min-h-screen p-4 flex md:flex-col gap-2 md:gap-1 overflow-x-auto">
-        <Link to="/app" className="font-bold text-lg px-2 py-2 whitespace-nowrap">Aftercare<span className="text-teal">OS</span></Link>
-        <nav className="flex md:flex-col gap-1">
-          {items.map((i) => (
-            <NavLink key={i.to} to={i.to} end={i.to === "/app"}
-              className={({ isActive }) => `px-3 py-2 rounded-lg text-sm whitespace-nowrap ${isActive ? "bg-teal text-white" : "text-slate-200 hover:bg-white/10"}`}>
-              {i.label}
+  const [open, setOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
+
+  useEffect(() => {
+    api("/notifications/unread_count/").then((r) => setUnread(r.count || 0)).catch(() => {});
+  }, [me.id]);
+
+  const sidebar = (
+    <div className="flex h-full flex-col">
+      <div className="px-4 py-5">
+        <Link to="/app" onClick={() => setOpen(false)}><Logo dark tagline /></Link>
+      </div>
+      <nav className="flex-1 overflow-y-auto px-2 pb-4 space-y-0.5">
+        {items.map((i) => {
+          const Icon = i.icon;
+          return (
+            <NavLink key={i.to} to={i.to} end={i.to === "/app"} onClick={() => setOpen(false)}
+              className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition ${isActive ? "bg-teal text-white shadow-sm" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
+              <Icon size={16} strokeWidth={2} />
+              <span className="flex-1">{i.label}</span>
+              {i.label === "Notifications" && unread > 0 && (
+                <span className="rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white leading-4">{unread}</span>
+              )}
             </NavLink>
-          ))}
-        </nav>
-        <div className="md:mt-auto pt-4 border-t border-white/10 text-xs">
-          <div className="font-medium truncate">{me.first_name || me.email}</div>
-          <div className="text-slate-400 truncate">{me.organization_name || "Platform"}</div>
-          <button className="mt-2 text-teal hover:underline" onClick={() => { clearToken(); nav("/login"); }}>Sign out</button>
+          );
+        })}
+      </nav>
+      <div className="border-t border-white/10 p-4 text-xs">
+        <div className="font-semibold text-white truncate">{me.first_name || me.email}</div>
+        <div className="text-slate-400 truncate">{ROLE_LABEL[me.role] || me.role}</div>
+        <div className="text-slate-500 truncate">{me.organization_name || "Platform"}</div>
+        <button className="mt-3 inline-flex items-center gap-1.5 text-teal hover:text-white" onClick={() => { clearToken(); nav("/login"); }}>
+          <LogOut size={13} /> Sign out
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen flex">
+      <aside className="hidden lg:block w-60 shrink-0 bg-navy sticky top-0 h-screen">{sidebar}</aside>
+      {open && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div className="absolute inset-0 bg-navy/50" onClick={() => setOpen(false)} />
+          <aside className="absolute left-0 top-0 h-full w-64 bg-navy">{sidebar}</aside>
         </div>
-      </aside>
-      <main className="flex-1 p-4 md:p-8 max-w-6xl w-full">
-        {children}
-        <footer className="mt-10 pt-4 border-t border-slate-200 text-xs text-slate-400">
-          AftercareOS — Engineered by Gaurav Bachhav
-        </footer>
-      </main>
+      )}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 px-4 md:px-8 h-14 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <button className="lg:hidden text-navy" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={22} /></button>
+            <span className="text-sm text-slate-500 hidden sm:block">{me.organization_name || "AftercareOS Platform"}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link to="/app/notifications" className="relative text-slate-500 hover:text-navy" aria-label="Notifications">
+              <Bell size={19} />
+              {unread > 0 && <span className="absolute -top-1.5 -right-1.5 rounded-full bg-red-500 text-white text-[10px] font-bold px-1 leading-4">{unread}</span>}
+            </Link>
+            <div className="hidden sm:block text-right leading-tight">
+              <div className="text-sm font-semibold text-navy">{me.first_name || me.email}</div>
+              <div className="text-[11px] text-slate-500">{ROLE_LABEL[me.role] || me.role}</div>
+            </div>
+            <div className="h-8 w-8 rounded-full bg-navy text-white grid place-items-center text-xs font-bold">
+              {(me.first_name || me.email).slice(0, 1).toUpperCase()}
+            </div>
+          </div>
+        </header>
+        <main className="flex-1 p-4 md:p-8 max-w-[1400px] w-full mx-auto">
+          {children}
+          <footer className="mt-10 pt-4 border-t border-slate-200 text-xs text-slate-400 flex flex-wrap justify-between gap-2">
+            <span>AftercareOS — Engineered by Gaurav Bachhav</span>
+            <Link to="/" className="inline-flex items-center gap-1 hover:text-teal"><Globe size={12} /> Public website</Link>
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }

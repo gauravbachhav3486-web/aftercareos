@@ -3,6 +3,7 @@ from django.db import models
 
 class Customer(models.Model):
     organization = models.ForeignKey("accounts.Organization", on_delete=models.CASCADE, related_name="customers")
+    user = models.ForeignKey("accounts.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="customer_profiles")
     name = models.CharField(max_length=150)
     phone = models.CharField(max_length=20)
     email = models.EmailField(blank=True)
@@ -16,18 +17,21 @@ class Customer(models.Model):
 class ServiceRequest(models.Model):
     STATUSES = [
         ("submitted", "Submitted"), ("under_review", "Under Review"), ("approved", "Approved"),
-        ("assigned", "Assigned"), ("in_progress", "In Progress"), ("waiting_parts", "Waiting for Parts"),
-        ("resolved", "Resolved"), ("closed", "Closed"), ("rejected", "Rejected"),
+        ("assigned", "Assigned"), ("in_progress", "In Progress"), ("waiting_customer", "Waiting for Customer"),
+        ("waiting_parts", "Waiting for Parts"), ("resolved", "Resolved"), ("closed", "Closed"),
+        ("cancelled", "Cancelled"), ("rejected", "Rejected"),
     ]
     DEFAULT_TRANSITIONS = {
-        "submitted": ["under_review", "rejected"],
-        "under_review": ["approved", "rejected"],
-        "approved": ["assigned"],
-        "assigned": ["in_progress"],
-        "in_progress": ["waiting_parts", "resolved"],
+        "submitted": ["under_review", "rejected", "cancelled"],
+        "under_review": ["approved", "rejected", "cancelled"],
+        "approved": ["assigned", "cancelled"],
+        "assigned": ["in_progress", "cancelled"],
+        "in_progress": ["waiting_parts", "waiting_customer", "resolved"],
         "waiting_parts": ["in_progress", "resolved"],
+        "waiting_customer": ["in_progress", "resolved"],
         "resolved": ["closed"],
         "closed": [],
+        "cancelled": [],
         "rejected": [],
     }
     organization = models.ForeignKey("accounts.Organization", on_delete=models.CASCADE, related_name="service_requests")

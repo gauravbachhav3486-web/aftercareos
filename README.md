@@ -1,106 +1,64 @@
 # AftercareOS
 
-**After-sales service & warranty management OS** — a multi-tenant B2B SaaS platform for manufacturers and distributors selling physical products.
+**Manage Every Warranty. Simplify Every Service.**
 
-> **Engineered by Gaurav Bachhav**
+AftercareOS is an open-source (MIT) B2B SaaS platform for after-sales service and warranty management. It gives manufacturers, distributors, dealers, service centres, technicians and customers one connected system for product registration, warranty entitlement, service requests, warranty claims, repairs, notifications and analytics.
 
-AftercareOS replaces spreadsheets, WhatsApp follow-ups and paper job cards with one platform: product registration → warranty entitlement → service requests → warranty claims → dealer & service-centre coordination → technician repair tracking → customer notifications → analytics.
-
-**Status:** MVP. Billing is simulated (no real payment gateway). All demo data is synthetic.
-
----
-
-## Why this project
-
-After-sales is the last manual island in a manufacturer's business. GST digitised sales; warranty and service records still live in Excel and WhatsApp. Nobody can reliably answer: *Is this serial number under warranty? Who is fixing it? How long has it been open? Which dealer is underperforming?*
-
-AftercareOS answers those questions with a serial-number-level data model, a configurable warranty engine, and separate experiences for every role in the service chain.
-
----
+Built with Django REST Framework, PostgreSQL and React + TypeScript + Tailwind CSS. Zero paid dependencies — runs locally and on Render's free tier.
 
 ## Features
 
-- **Multi-tenant organizations** with 7 roles: Super Admin, Organization Owner, Organization Admin, Service Manager, Dealer, Technician / Service Partner, Customer.
-- **Tenant isolation + RBAC** — every query is scoped by organization; cross-tenant access returns 404.
-- **12 modules:**
-  1. Organization management
-  2. Product catalogue, models & serial numbers (duplicate serial prevention)
-  3. Configurable warranty policies with component rules + deterministic entitlement engine
-  4. Customer management
-  5. Service requests with a configurable status lifecycle and timeline
-  6. Warranty claims with rule-based eligibility, approve/reject with reason, repair/replacement decision
-  7. Dealer management
-  8. Service-centre management
-  9. Technician management
-  10. Repair tracking with audit trail
-  11. Notifications (email + in-app; WhatsApp adapter is a future phase)
-  12. Analytics from real database queries — no fake data
-- **Public customer portal** — serial lookup, warranty status, service request submission, request tracking.
-- **Subscription & billing** — Starter ₹99/mo, Growth ₹199/mo, Business ₹399/mo, annual billing, plan limits, simulated invoices labelled "Demo invoice — no payment was taken".
-- **Security** — password hashing, JWT auth, tenant isolation, RBAC, input validation, file upload validation, rate limiting, audit logs, `.env` configuration.
+- **Public website** — Home, Features, Solutions, Industries, Pricing, About, Documentation, Contact, Privacy, Terms
+- **Public customer portal** (`/portal`) — check warranty by serial number, submit a service request, track a request
+- **7 role-based portals** — Platform Super Admin, Organization Owner, Organization Admin, Service Manager, Dealer, Technician, Customer — each with its own dashboard, navigation and permissions
+- **Multi-tenant organizations** — every record is organization-scoped on the backend; cross-tenant access returns 404
+- **Products & serial registry** — categories, models, serial numbers, duplicate prevention per organization
+- **Warranty engine** — policies with component-level rules; entitlement computed by backend logic
+- **Customers** — profiles, contact details, service history
+- **Service requests** — full lifecycle (New → Open → Assigned → In Progress → Waiting for Customer / Parts → Resolved → Closed / Cancelled) with timeline, attachments and assignment
+- **Warranty claims** — eligibility check, human approval/rejection with reason, decision history
+- **Dealers, service centres, technicians** — network management and scoped access
+- **Repairs** — diagnosis, repair notes, parts used, replacement details, completion and customer confirmation
+- **Notifications** — in-app notifications with read/unread state and per-user preferences (email via console backend; WhatsApp is a future integration)
+- **Analytics & reports** — live database metrics, charts, date filters and CSV export
+- **Super Admin panel** — organizations, subscription status, user accounts, audit logs, platform analytics
+- **Subscription architecture** — Starter / Growth / Business plans, usage tracking, simulated invoices (no payment gateway)
+- **Security** — JWT auth, password hashing, tenant isolation, role checks, upload size/type validation, audit logging, environment-based secrets
 
----
-
-## Screenshots
-
-| Customer portal | Dashboard |
-|---|---|
-| ![Customer portal](docs/screenshots/portal.png) | ![Dashboard](docs/screenshots/dashboard.png) |
-
-| Service requests | Analytics |
-|---|---|
-| ![Service requests](docs/screenshots/requests.png) | ![Analytics](docs/screenshots/analytics.png) |
-
----
-
-## Tech stack
+## Technology stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React, TypeScript, Tailwind CSS, React Router, Recharts (Vite) |
-| Backend | Python, Django, Django REST Framework |
+| Frontend | React 18, TypeScript, Tailwind CSS, React Router, Recharts, Lucide Icons, Vite |
+| Backend | Python 3.11+, Django 5, Django REST Framework, SimpleJWT, WhiteNoise, Gunicorn |
 | Database | PostgreSQL |
-| Architecture | Modular monolith |
+| Architecture | Modular monolith, REST API, multi-tenant |
 
----
-
-## Architecture
+## Repository structure
 
 ```
-frontend/  React + TS + Tailwind + React Router + Recharts
-backend/
-  config/            Django settings & URLs
-  apps/
-    accounts/        organizations, users, roles, invitations, auth
-    catalog/         product categories, models, serial units
-    warranty/        policies, component rules, entitlement engine
-    service/         customers, service requests, timeline, attachments
-    claims/          warranty claims, eligibility, decisions
-    network/         dealers, service centres, technicians, assignments
-    notifications/   in-app + email notifications
-    billing/         plans, subscriptions, simulated invoices
-    analytics/       real database aggregate queries
-    audit/           append-only audit log
-    publicapi/       public customer portal endpoints
+aftercareos/
+├── backend/            Django project (config/ + apps/)
+│   ├── apps/           accounts, catalog, warranty, service, claims, network, notifications, billing, analytics, audit, publicapi
+│   └── manage.py
+├── frontend/           React + TypeScript + Tailwind app
+├── docs/               API.md, ARCHITECTURE.md, DATABASE.md
+├── render.yaml         Render blueprint (web service + PostgreSQL)
+├── .env.example
+├── LICENSE             MIT
+├── CONTRIBUTING.md
+└── SECURITY.md
 ```
 
-**Design principles**
-- Tenant isolation enforced at the ORM layer — never trust a client-supplied organization ID.
-- Warranty entitlement is a pure, deterministic function — claims are decided by explicit rules, never by guesswork.
-- Status transitions are a server-side state machine, not UI logic.
-- Audit log is append-only and written in the same transaction as the state change.
-- Billing and notification channels sit behind interfaces so Razorpay/Stripe and WhatsApp can be added later without touching business logic.
-
----
-
-## Setup
+## Installation (local)
 
 ### Prerequisites
 - Python 3.11+
 - Node.js 20+
-- PostgreSQL 15+
+- PostgreSQL 14+
 
 ### Backend
+
 ```bash
 cd backend
 python -m venv .venv && source .venv/bin/activate
@@ -108,18 +66,42 @@ pip install -r requirements.txt
 cp .env.example .env          # edit DB credentials if needed
 createdb aftercareos
 python manage.py migrate
-python manage.py seed_demo    # synthetic demo data
-python manage.py runserver    # http://localhost:8000
+python manage.py seed_demo    # optional: synthetic demo data
+python manage.py runserver
 ```
 
 ### Frontend
+
 ```bash
 cd frontend
 npm install
-npm run dev                   # http://localhost:5173
+npm run build                 # builds into frontend/dist, served by Django
 ```
 
-### Demo logins (after `seed_demo`)
+Open http://localhost:8000 — Django serves the built frontend and the API on one port.
+
+For frontend development with hot reload:
+
+```bash
+cd frontend
+npm run dev                   # http://localhost:5173 (proxies /api to :8000)
+```
+
+## Environment variables
+
+See `.env.example`. Key variables:
+
+| Variable | Description |
+|---|---|
+| `DJANGO_SECRET_KEY` | Django secret key |
+| `DJANGO_DEBUG` | `True` locally, `False` in production |
+| `DJANGO_ALLOWED_HOSTS` | Comma-separated hostnames |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT` | PostgreSQL connection |
+| `CORS_ALLOWED_ORIGINS` | Comma-separated allowed origins |
+
+## Demo accounts
+
+After `python manage.py seed_demo` (synthetic data only):
 
 | Role | Email | Password |
 |---|---|---|
@@ -129,39 +111,40 @@ npm run dev                   # http://localhost:5173
 | Dealer | dealer@aquapure.example | Demo@12345 |
 | Technician | tech@aquapure.example | Demo@12345 |
 | Customer | customer@example.com | Demo@12345 |
-| Super Admin | super@aftercareos.example | Demo@12345 |
+| Platform Super Admin | super@aftercareos.example | Demo@12345 |
 
-Public customer portal: `http://localhost:5173/portal` (try serial `AP-2026-0001`).
-
----
-
-## Tests
+## Testing
 
 ```bash
-cd backend && python manage.py test
-cd frontend && npm run build
+cd backend
+python manage.py test
 ```
 
----
+Covers authentication, tenant isolation, duplicate serials, warranty boundaries, request lifecycle, claim decisions, assignment, repair completion, upload validation, customer portal and public lookup.
 
 ## Deploy on Render
 
-1. Create a **PostgreSQL** service on Render and copy its internal host, database, user and password.
-2. Create a **Web Service** from this repo with:
-   - **Root Directory:** `backend`
-   - **Build Command:** `pip install -r requirements.txt && cd ../frontend && npm install && npm run build`
-   - **Start Command:** `python manage.py migrate && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
-3. Set environment variables: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=<your-service>.onrender.com`, `CORS_ALLOWED_ORIGINS=https://<your-service>.onrender.com`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT=5432`.
-4. Optional: run `python manage.py seed_demo` once from the Render shell to load synthetic demo data.
+`render.yaml` defines a web service and a PostgreSQL database. Manual setup:
 
-`render.yaml` in the repo root describes the same service. Static files are served by WhiteNoise; uploaded media is served from `/media/` by Django.
+- **Root Directory:** `backend`
+- **Build Command:** `pip install -r requirements.txt && cd ../frontend && npm install && npm run build`
+- **Start Command:** `python manage.py migrate && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
+- **Env vars:** `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`
 
----
+WhiteNoise serves static files and `/media/` is served by Django in production. Run `python manage.py seed_demo` once from the Render shell if you want demo data.
+
+## Documentation
+
+- [docs/API.md](docs/API.md) — REST API reference
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — architecture overview
+- [docs/DATABASE.md](docs/DATABASE.md) — data model
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
 
----
-
-**Engineered by Gaurav Bachhav**
+Engineered by Gaurav Bachhav.
