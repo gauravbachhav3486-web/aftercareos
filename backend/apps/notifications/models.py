@@ -13,3 +13,12 @@ class Notification(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
+
+class NotificationPreference(models.Model):
+    user = models.OneToOneField("accounts.User", on_delete=models.CASCADE, related_name="notification_preference")
+    in_app = models.BooleanField(default=True)
+    email = models.BooleanField(default=True)
+    warranty_expiry = models.BooleanField(default=True)
+    service_updates = models.BooleanField(default=True)
+    claim_updates = models.BooleanField(default=True)

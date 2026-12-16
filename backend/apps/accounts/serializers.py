@@ -19,6 +19,12 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "organization"]
 
 
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "phone"]
+
+
 class RegisterOrgSerializer(serializers.Serializer):
     org_name = serializers.CharField(max_length=200)
     industry = serializers.CharField(max_length=40, default="water_purifier")
