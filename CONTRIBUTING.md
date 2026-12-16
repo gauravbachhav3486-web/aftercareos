@@ -1,6 +1,6 @@
 # Contributing to AftercareOS
 
-Author and maintainer: Gaurav Bachhav.
+Author and maintainer: [Gaurav Bachhav](https://github.com/gauravbachhav3486-web).
 
 This project is an early-stage MVP.
 

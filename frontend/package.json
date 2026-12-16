@@ -2,6 +2,8 @@
   "name": "aftercareos-frontend",
   "private": true,
   "version": "0.1.0",
+  "author": "Gaurav Bachhav (https://github.com/gauravbachhav3486-web)",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
