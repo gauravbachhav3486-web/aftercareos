@@ -46,13 +46,13 @@ export default function Analytics() {
         <div className="card p-5">
           <h3 className="font-semibold text-navy mb-3">Requests by status</h3>
           <div style={{ width: "100%", height: 260 }}>
-            <ResponsiveContainer><BarChart data={chart}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} /><XAxis dataKey="status" tick={{ fontSize: 10 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} /><Tooltip /><Bar dataKey="count" fill="#16A6A1" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
+            <ResponsiveContainer><BarChart data={chart}><CartesianGrid strokeDasharray="3 3" stroke="#DCE1E8" vertical={false} /><XAxis dataKey="status" tick={{ fontSize: 10 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} /><Tooltip /><Bar dataKey="count" fill="#4169E1" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
           </div>
         </div>
         <div className="card p-5">
           <h3 className="font-semibold text-navy mb-3">Monthly trend</h3>
           <div style={{ width: "100%", height: 260 }}>
-            <ResponsiveContainer><LineChart data={trend}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} /><Tooltip /><Line type="monotone" dataKey="requests" name="Requests" stroke="#16A6A1" strokeWidth={2} /><Line type="monotone" dataKey="repairs" name="Repairs" stroke="#142D4E" strokeWidth={2} /></LineChart></ResponsiveContainer>
+            <ResponsiveContainer><LineChart data={trend}><CartesianGrid strokeDasharray="3 3" stroke="#DCE1E8" vertical={false} /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} /><Tooltip /><Line type="monotone" dataKey="requests" name="Requests" stroke="#4169E1" strokeWidth={2} /><Line type="monotone" dataKey="repairs" name="Repairs" stroke="#20242C" strokeWidth={2} /></LineChart></ResponsiveContainer>
           </div>
         </div>
       </div>

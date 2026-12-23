@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 html { -webkit-text-size-adjust: 100%; }
-body { background: #F7F9FC; color: #172B4D; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.card { @apply bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)]; }
-.btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-teal/30 disabled:opacity-50 disabled:cursor-not-allowed; }
-.btn-primary { @apply btn bg-teal text-white hover:bg-[#12908c]; }
-.btn-navy { @apply btn bg-navy text-white hover:bg-[#0f233d]; }
-.btn-ghost { @apply btn border border-slate-200 bg-white text-ink hover:bg-slate-50; }
+body { background: #EEF1F5; color: #20242C; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.card { @apply bg-white rounded-xl border border-line shadow-[0_1px_2px_rgba(32,36,44,0.05)]; }
+.btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-cobalt/30 disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-primary { @apply btn bg-cobalt text-white hover:bg-[#3558c9]; }
+.btn-navy { @apply btn bg-graphite text-white hover:bg-[#343B46]; }
+.btn-ghost { @apply btn border border-line bg-white text-ink hover:bg-slate-50; }
 .btn-danger { @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50; }
-.input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-teal focus:ring-2 focus:ring-teal/20; }
-.label { @apply block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1; }
+.input { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20; }
+.label { @apply block text-xs font-semibold uppercase tracking-wide text-muted mb-1; }
 .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize; }
-.th { @apply px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500; }
+.th { @apply px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-muted; }
 .td { @apply px-3 py-2.5 text-sm align-middle; }
-.link { @apply text-teal hover:underline; }
+.link { @apply text-cobalt hover:underline; }

@@ -8,7 +8,7 @@ import { api } from "../api";
 import { PageTitle, Loading, ErrorBox, StatCard, StatusBadge } from "../components/ui";
 import type { Me } from "../types";
 
-const PIE_COLORS = ["#16A6A1", "#142D4E", "#f59e0b", "#6366f1", "#ef4444", "#10b981", "#94a3b8"];
+const PIE_COLORS = ["#4169E1", "#20242C", "#f59e0b", "#6366f1", "#ef4444", "#10b981", "#94a3b8"];
 
 function OrgDashboard({ me }: { me: Me }) {
   const [data, setData] = useState<any>(null);
@@ -44,14 +44,14 @@ function OrgDashboard({ me }: { me: Me }) {
             <ResponsiveContainer>
               <AreaChart data={trend}>
                 <defs>
-                  <linearGradient id="gReq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#16A6A1" stopOpacity={0.3} /><stop offset="100%" stopColor="#16A6A1" stopOpacity={0} /></linearGradient>
+                  <linearGradient id="gReq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4169E1" stopOpacity={0.3} /><stop offset="100%" stopColor="#4169E1" stopOpacity={0} /></linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DCE1E8" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Area type="monotone" dataKey="requests" name="Service requests" stroke="#16A6A1" fill="url(#gReq)" strokeWidth={2} />
-                <Area type="monotone" dataKey="repairs" name="Repairs completed" stroke="#142D4E" fill="none" strokeWidth={2} />
+                <Area type="monotone" dataKey="requests" name="Service requests" stroke="#4169E1" fill="url(#gReq)" strokeWidth={2} />
+                <Area type="monotone" dataKey="repairs" name="Repairs completed" stroke="#20242C" fill="none" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -227,7 +227,7 @@ function DealerDashboard({ me }: { me: Me }) {
           <h3 className="font-semibold text-navy mb-3">Requests by status</h3>
           {chart.length === 0 ? <p className="text-sm text-slate-500">No requests yet.</p> : (
             <div style={{ width: "100%", height: 220 }}>
-              <ResponsiveContainer><BarChart data={chart}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} /><XAxis dataKey="name" tick={{ fontSize: 10 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} /><Tooltip /><Bar dataKey="value" fill="#16A6A1" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
+              <ResponsiveContainer><BarChart data={chart}><CartesianGrid strokeDasharray="3 3" stroke="#DCE1E8" vertical={false} /><XAxis dataKey="name" tick={{ fontSize: 10 }} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} /><Tooltip /><Bar dataKey="value" fill="#4169E1" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
             </div>
           )}
         </div>

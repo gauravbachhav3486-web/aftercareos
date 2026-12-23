@@ -105,7 +105,7 @@ const FEATURES = [
 export function Home() {
   return (
     <PublicLayout>
-      <section className="bg-gradient-to-b from-[#F2F7FB] to-white border-b border-slate-100">
+      <section className="bg-gradient-to-b from-[#EEF1F5] to-white border-b border-slate-100">
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-teal/10 text-teal text-xs font-semibold px-3 py-1">
