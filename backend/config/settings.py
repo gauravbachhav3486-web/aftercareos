@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.publicapi",
     "apps.help",
+    "apps.payments",
 ]
 
 MIDDLEWARE = [

@@ -25,6 +25,7 @@ import Organizations from "./pages/Organizations";
 import PlatformUsers from "./pages/PlatformUsers";
 import AuditLogs from "./pages/AuditLogs";
 import Help from "./pages/Help";
+import Payments from "./pages/Payments";
 import { Home, Features, Solutions, Industries, Pricing, About, Docs, Contact, Privacy, Terms } from "./pages/PublicSite";
 
 function Protected({ children }: { children: (me: Me) => React.ReactNode }) {
@@ -75,6 +76,7 @@ export default function App() {
         <Route path="/app/platform-users" element={<Protected>{() => <PlatformUsers />}</Protected>} />
         <Route path="/app/audit" element={<Protected>{() => <AuditLogs />}</Protected>} />
         <Route path="/app/help" element={<Protected>{(me) => <Help me={me} />}</Protected>} />
+        <Route path="/app/payments" element={<Protected>{() => <Payments />}</Protected>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

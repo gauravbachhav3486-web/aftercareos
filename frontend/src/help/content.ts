@@ -1,4 +1,4 @@
-export type Role = "super_admin" | "org_owner" | "org_admin" | "service_manager" | "dealer" | "technician" | "customer";
+export type Role = "super_admin" | "org_owner" | "org_admin" | "service_manager" | "dealer" | "technician" | "customer" | "finance_manager" | "auditor";
 
 export const ROLE_LABELS: Record<Role, string> = {
   super_admin: "Platform Super Admin",
@@ -8,6 +8,8 @@ export const ROLE_LABELS: Record<Role, string> = {
   dealer: "Dealer",
   technician: "Technician",
   customer: "Customer",
+  finance_manager: "Finance Manager",
+  auditor: "Auditor",
 };
 
 export const CATEGORIES = [

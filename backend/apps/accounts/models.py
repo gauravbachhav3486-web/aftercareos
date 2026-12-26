@@ -36,6 +36,8 @@ class User(AbstractUser):
     ROLE_DEALER = "dealer"
     ROLE_TECHNICIAN = "technician"
     ROLE_CUSTOMER = "customer"
+    ROLE_FINANCE_MANAGER = "finance_manager"
+    ROLE_AUDITOR = "auditor"
     ROLES = [
         (ROLE_SUPER_ADMIN, "Super Admin"),
         (ROLE_ORG_OWNER, "Organization Owner"),
@@ -44,6 +46,8 @@ class User(AbstractUser):
         (ROLE_DEALER, "Dealer"),
         (ROLE_TECHNICIAN, "Technician / Service Partner"),
         (ROLE_CUSTOMER, "Customer"),
+        (ROLE_FINANCE_MANAGER, "Finance Manager"),
+        (ROLE_AUDITOR, "Auditor"),
     ]
     organization = models.ForeignKey(Organization, null=True, blank=True, on_delete=models.CASCADE, related_name="users")
     role = models.CharField(max_length=30, choices=ROLES, default=ROLE_CUSTOMER)

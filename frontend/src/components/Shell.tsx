@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Package, ShieldCheck, ClipboardList, FileCheck2, Wrench, Store, Building2, Users,
-  BarChart3, Bell, Settings, CreditCard, LogOut, Menu, X, UserCircle2, ScrollText, Globe, BookOpen,
+  BarChart3, Bell, Settings, CreditCard, LogOut, Menu, X, UserCircle2, ScrollText, Globe, BookOpen, IndianRupee,
 } from "lucide-react";
 import { api, clearToken } from "../api";
 import type { Me } from "../types";
@@ -25,6 +25,7 @@ const NAV: Record<string, Item[]> = {
     { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
     { to: "/app/notifications", label: "Notifications", icon: Bell },
     { to: "/app/billing", label: "Billing", icon: CreditCard },
+    { to: "/app/payments", label: "Payments & Audit", icon: IndianRupee },
     { to: "/app/settings", label: "Settings", icon: Settings },
     { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
@@ -41,7 +42,20 @@ const NAV: Record<string, Item[]> = {
     { to: "/app/analytics", label: "Analytics", icon: BarChart3 },
     { to: "/app/notifications", label: "Notifications", icon: Bell },
     { to: "/app/billing", label: "Billing", icon: CreditCard },
+    { to: "/app/payments", label: "Payments & Audit", icon: IndianRupee },
     { to: "/app/settings", label: "Settings", icon: Settings },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
+  ],
+  finance_manager: [
+    { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/app/payments", label: "Payments & Audit", icon: IndianRupee },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
+    { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
+  ],
+  auditor: [
+    { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/app/payments", label: "Payments & Audit", icon: IndianRupee },
+    { to: "/app/notifications", label: "Notifications", icon: Bell },
     { to: "/app/help", label: "Help & Documentation", icon: BookOpen },
   ],
   service_manager: [
@@ -91,6 +105,7 @@ const NAV: Record<string, Item[]> = {
 const ROLE_LABEL: Record<string, string> = {
   super_admin: "Platform Super Admin", org_owner: "Organization Owner", org_admin: "Organization Admin",
   service_manager: "Service Manager", dealer: "Dealer", technician: "Technician", customer: "Customer",
+  finance_manager: "Finance Manager", auditor: "Auditor",
 };
 
 export default function Shell({ me, children }: { me: Me; children: React.ReactNode }) {

@@ -56,6 +56,16 @@ const STEPS: Record<Role, Step[]> = {
     { title: "Your first workflow", body: "Register your product serial number in My Products, then raise a service request from My Requests.", link: { to: "/app/my-products", label: "Open My Products" } },
     { title: "Help & Documentation", body: "The Help & Documentation item in the sidebar has the full user manual, role guides, workflows, FAQs and troubleshooting.", link: { to: "/app/help", label: "Open Help Center" } },
   ],
+  finance_manager: [
+    { title: "Welcome to AftercareOS", body: "You are signed in as Finance Manager. This short tour shows your payments workspace." },
+    { title: "Payments & Audit", body: "Open Payments & Audit to view verified payments, reconcile reports and export receipts." },
+    { title: "Help & Documentation", body: "The Help & Documentation item in the sidebar has the full user manual.", link: { to: "/app/help", label: "Open Help Center" } },
+  ],
+  auditor: [
+    { title: "Welcome to AftercareOS", body: "You are signed in as Auditor. This short tour shows your read-only payments workspace." },
+    { title: "Payments & Audit", body: "Open Payments & Audit to view verified transactions, evidence and audit logs." },
+    { title: "Help & Documentation", body: "The Help & Documentation item in the sidebar has the full user manual.", link: { to: "/app/help", label: "Open Help Center" } },
+  ],
   super_admin: [
     { title: "Welcome to AftercareOS", body: "You are signed in as Platform Super Admin. This short tour shows the platform workspace." },
     { title: "Your dashboard", body: "Platform Overview shows organizations, users, service requests, claims and registered products across the platform." },
