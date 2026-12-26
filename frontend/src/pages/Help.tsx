@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   BookOpen, Search, X, ChevronRight, ChevronLeft, CheckCircle2, Info, Plus, Pencil, Trash2, RotateCcw, LifeBuoy,
 } from "lucide-react";
@@ -56,7 +56,8 @@ export default function Help({ me }: { me: Me }) {
   const [loading, setLoading] = useState(true);
   const [cat, setCat] = useState<CategoryId | "all">("all");
   const [query, setQuery] = useState("");
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const [params] = useSearchParams();
+  const [activeSlug, setActiveSlug] = useState<string | null>(params.get("article"));
   const [showManage, setShowManage] = useState(false);
   const [editing, setEditing] = useState<any | null>(null);
   const [form, setForm] = useState<any>({ slug: "", title: "", category: "features", summary: "", body: "", roles: [], published: true, order: 100 });

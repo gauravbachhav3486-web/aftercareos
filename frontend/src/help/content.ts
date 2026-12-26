@@ -1,3 +1,4 @@
+import { EXTRA_ARTICLES } from "./content_extra";
 export type Role = "super_admin" | "org_owner" | "org_admin" | "service_manager" | "dealer" | "technician" | "customer" | "finance_manager" | "auditor";
 
 export const ROLE_LABELS: Record<Role, string> = {
@@ -22,6 +23,10 @@ export const CATEGORIES = [
   { id: "faq", label: "Frequently Asked Questions" },
   { id: "troubleshooting", label: "Troubleshooting" },
   { id: "support", label: "Contact / Support" },
+  { id: "payments", label: "Payments & Audit" },
+  { id: "reports", label: "Reports & Analytics" },
+  { id: "settings_security", label: "Settings & Security" },
+  { id: "account", label: "Account Management" },
 ] as const;
 
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
@@ -38,7 +43,7 @@ export interface DocArticle {
 
 const ALL: Role[] = [];
 
-export const ARTICLES: DocArticle[] = [
+const BASE_ARTICLES: DocArticle[] = [
   {
     slug: "what-is-aftercareos",
     title: "What is AftercareOS?",
@@ -991,6 +996,8 @@ When reporting a problem, include:
 AftercareOS is an open-source project (MIT License). Source code, issues and documentation are available in the project repository.`,
   },
 ];
+
+export const ARTICLES: DocArticle[] = [...BASE_ARTICLES, ...EXTRA_ARTICLES];
 
 export function visibleArticles(role: Role): DocArticle[] {
   return ARTICLES.filter((a) => a.roles.length === 0 || a.roles.includes(role));

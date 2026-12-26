@@ -367,8 +367,48 @@ function SuperAdminDashboard({ me }: { me: Me }) {
   );
 }
 
+function FinanceDashboard({ me }: { me: Me }) {
+  const [summary, setSummary] = useState<any>(null);
+  const [txns, setTxns] = useState<any[]>([]);
+  const [err, setErr] = useState("");
+  useEffect(() => {
+    Promise.all([api("/payments/transactions/summary/"), api("/payments/transactions/")])
+      .then(([s, t]) => { setSummary(s); setTxns(t.results || t); })
+      .catch((e) => setErr(e.message));
+  }, []);
+  if (err) return <ErrorBox msg={err} />;
+  if (!summary) return <Loading />;
+  const money = (v: any) => `\u20b9${Number(v || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
+  return (
+    <div>
+      <PageTitle title={`Welcome${me.first_name ? ", " + me.first_name : ""}`} sub={`${me.organization_name} \u00b7 verified payments only`} />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard label="Verified payments" info="Count of successfully verified transactions." value={summary.total_verified_payments} icon={<CheckCircle2 size={18} />} />
+        <StatCard label="Total received" info="Sum of all verified transaction amounts." value={money(summary.total_amount_received)} icon={<TrendingUp size={18} />} tone="blue" />
+        <StatCard label="Today" info="Verified collections with payment date today." value={money(summary.today_collections)} icon={<ClipboardList size={18} />} tone="amber" />
+        <StatCard label="This month" info="Verified collections from the 1st of this month." value={money(summary.month_collections)} icon={<ShieldCheck size={18} />} />
+      </div>
+      <div className="card p-5 mt-6">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="font-semibold text-navy">Recent verified payments</h3>
+          <Link to="/app/payments" className="link text-xs">Open Payments &amp; Audit \u2192</Link>
+        </div>
+        {txns.length === 0 ? <p className="text-sm text-slate-500">No verified payments yet. Add a payment method in Payments &amp; Audit, then connect a provider or import a settlement report.</p> : (
+          <div className="overflow-x-auto"><table className="w-full text-sm">
+            <thead><tr><th className="th">Transaction</th><th className="th">UTR</th><th className="th">Amount</th><th className="th">Method</th><th className="th">Paid at</th></tr></thead>
+            <tbody>{txns.slice(0, 6).map((t) => (
+              <tr key={t.id} className="border-t border-slate-100"><td className="td font-medium">{t.transaction_id}</td><td className="td text-slate-500">{t.utr}</td><td className="td">{money(t.amount)}</td><td className="td capitalize">{t.method}</td><td className="td text-slate-500">{new Date(t.paid_at).toLocaleString()}</td></tr>
+            ))}</tbody>
+          </table></div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Dashboard({ me }: { me: Me }) {
   if (me.role === "super_admin") return <SuperAdminDashboard me={me} />;
+  if (me.role === "finance_manager" || me.role === "auditor") return <FinanceDashboard me={me} />;
   if (me.role === "service_manager") return <ManagerDashboard me={me} />;
   if (me.role === "dealer") return <DealerDashboard me={me} />;
   if (me.role === "technician") return <TechnicianDashboard me={me} />;

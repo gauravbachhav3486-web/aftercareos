@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Package, ShieldCheck, ClipboardList, FileCheck2, Wrench, Store, Building2, Users,
-  BarChart3, Bell, Settings, CreditCard, LogOut, Menu, X, UserCircle2, ScrollText, Globe, BookOpen, IndianRupee,
+  BarChart3, Bell, Settings, CreditCard, LogOut, Menu, X, UserCircle2, ScrollText, Globe, BookOpen, IndianRupee, HelpCircle,
 } from "lucide-react";
 import { api, clearToken } from "../api";
 import type { Me } from "../types";
@@ -102,6 +102,29 @@ const NAV: Record<string, Item[]> = {
   ],
 };
 
+const PAGE_HELP: Record<string, { title: string; text: string; slug: string }> = {
+  "/app": { title: "Dashboard", text: "Your central overview of the activities and information available to your account. Numbers come from live database records.", slug: "dashboard-org" },
+  "/app/products": { title: "Products", text: "Your product catalogue: categories, models and serial numbers. Duplicate serials are rejected per organisation.", slug: "feature-products" },
+  "/app/customers": { title: "Customers", text: "Customer records with contact details and service history.", slug: "feature-customers" },
+  "/app/warranty": { title: "Warranty", text: "Warranty policies and registrations. Eligibility is calculated by the backend from the policy rules.", slug: "feature-warranty" },
+  "/app/requests": { title: "Service Requests", text: "Raise, triage, assign and track service requests through their status workflow.", slug: "feature-requests" },
+  "/app/claims": { title: "Warranty Claims", text: "Review claims with rule-based eligibility and record an approve or reject decision with a reason.", slug: "feature-claims" },
+  "/app/repairs": { title: "Repairs", text: "Diagnosis, repair notes, parts used and completion tracking for assigned work.", slug: "feature-repairs" },
+  "/app/network": { title: "Dealers & Centres", text: "The dealer and service-centre network behind every request.", slug: "feature-network" },
+  "/app/technicians": { title: "Technicians", text: "Technician records, skills and service-centre assignment.", slug: "feature-network" },
+  "/app/analytics": { title: "Analytics", text: "Live counts, trends and breakdowns from your organisation's records, with date filters and CSV export.", slug: "reports-analytics" },
+  "/app/notifications": { title: "Notifications", text: "In-app notifications and your delivery preferences.", slug: "feature-notifications" },
+  "/app/billing": { title: "Billing", text: "Subscription plan and invoices. Billing is simulated in this build — no payment gateway is connected.", slug: "feature-billing" },
+  "/app/payments": { title: "Payments & Audit", text: "Collect UPI payments into your own account and review only provider-verified transactions, receipts and audit logs.", slug: "payments-overview" },
+  "/app/settings": { title: "Settings", text: "Organisation profile, team invitations, roles and the audit log.", slug: "settings-security" },
+  "/app/help": { title: "Learn AftercareOS", text: "The complete in-app user manual, filtered to your role, with search and categories.", slug: "what-is-aftercareos" },
+  "/app/profile": { title: "Profile", text: "Update your personal details and password.", slug: "account-profile" },
+  "/app/organizations": { title: "Organizations", text: "Platform-wide list of tenant organisations and their subscription status.", slug: "feature-platform-admin" },
+  "/app/platform-users": { title: "User Accounts", text: "Activate or deactivate user accounts across organisations.", slug: "feature-platform-admin" },
+  "/app/audit": { title: "Audit Logs", text: "Review recorded system activities and relevant event details.", slug: "feature-platform-admin" },
+  "/app/my-products": { title: "My Products", text: "Register a serial number and see your warranty status.", slug: "feature-portal" },
+};
+
 const ROLE_LABEL: Record<string, string> = {
   super_admin: "Platform Super Admin", org_owner: "Organization Owner", org_admin: "Organization Admin",
   service_manager: "Service Manager", dealer: "Dealer", technician: "Technician", customer: "Customer",
@@ -113,6 +136,9 @@ export default function Shell({ me, children }: { me: Me; children: React.ReactN
   const items = NAV[me.role] || NAV.customer;
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(0);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const loc = useLocation();
+  const pageHelp = PAGE_HELP[loc.pathname];
 
   useEffect(() => {
     api("/notifications/unread_count/").then((r) => setUnread(r.count || 0)).catch(() => {});
@@ -165,6 +191,18 @@ export default function Shell({ me, children }: { me: Me; children: React.ReactN
             <span className="text-sm text-slate-500 hidden sm:block">{me.organization_name || "AftercareOS Platform"}</span>
           </div>
           <div className="flex items-center gap-3">
+            {pageHelp && (
+              <div className="relative">
+                <button className="text-slate-500 hover:text-navy" onClick={() => setHelpOpen(!helpOpen)} aria-label="Help for this page" title="What is this page?"><HelpCircle size={19} /></button>
+                {helpOpen && (
+                  <div className="absolute right-0 mt-2 w-72 card p-4 z-50 text-sm shadow-lg">
+                    <div className="font-semibold text-navy">{pageHelp.title}</div>
+                    <p className="text-slate-600 text-xs mt-1.5 leading-relaxed">{pageHelp.text}</p>
+                    <Link to={`/app/help?article=${pageHelp.slug}`} className="link text-xs inline-block mt-2" onClick={() => setHelpOpen(false)}>Read the full guide \u2192</Link>
+                  </div>
+                )}
+              </div>
+            )}
             <Link to="/app/notifications" className="relative text-slate-500 hover:text-navy" aria-label="Notifications">
               <Bell size={19} />
               {unread > 0 && <span className="absolute -top-1.5 -right-1.5 rounded-full bg-red-500 text-white text-[10px] font-bold px-1 leading-4">{unread}</span>}

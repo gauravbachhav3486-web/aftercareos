@@ -90,7 +90,7 @@ export default function Settings() {
             <div><label className="label">Email</label><input className="input" type="email" required value={inv.email} onChange={(e) => setInv({ ...inv, email: e.target.value })} /></div>
             <div><label className="label">Role</label>
               <select className="input" value={inv.role} onChange={(e) => setInv({ ...inv, role: e.target.value })}>
-                {["org_admin", "service_manager", "dealer", "technician", "customer"].map((r) => <option key={r} value={r}>{r.replace(/_/g, " ")}</option>)}
+                {["org_admin", "service_manager", "finance_manager", "auditor", "dealer", "technician", "customer"].map((r) => <option key={r} value={r}>{r.replace(/_/g, " ")}</option>)}
               </select></div>
             <button className="btn-primary w-full">Create invitation</button>
           </form>

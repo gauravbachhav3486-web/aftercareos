@@ -15,6 +15,10 @@ class HelpArticle(models.Model):
         ("faq", "Frequently Asked Questions"),
         ("troubleshooting", "Troubleshooting"),
         ("support", "Contact / Support"),
+        ("payments", "Payments & Audit"),
+        ("reports", "Reports & Analytics"),
+        ("settings_security", "Settings & Security"),
+        ("account", "Account Management"),
     ]
     slug = models.SlugField(max_length=120, unique=True)
     title = models.CharField(max_length=200)

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   ShieldCheck, ClipboardList, Wrench, Store, BarChart3, Bell, CheckCircle2, ArrowRight, Menu, X,
-  Package, Users, Building2, FileCheck2, Lock, Smartphone, Globe2, Mail, MapPin,
+  Package, Users, Building2, FileCheck2, Lock, Smartphone, Globe2, Mail, MapPin, IndianRupee,
 } from "lucide-react";
 import Logo from "../components/Logo";
 
@@ -100,6 +100,7 @@ const FEATURES = [
   { icon: BarChart3, title: "Analytics & reports", text: "Live database metrics, trends, technician workload, dealer performance and CSV export." },
   { icon: Bell, title: "Notifications", text: "In-app notifications with read/unread state and per-user preferences. Email is optional." },
   { icon: Lock, title: "Multi-tenant security", text: "Every record is organization-scoped on the backend. Cross-tenant access returns 404." },
+  { icon: IndianRupee, title: "Payments & audit", text: "Collect UPI payments into your own account. Only provider-verified transactions appear in history, receipts and reports." },
 ];
 
 export function Home() {
@@ -186,7 +187,8 @@ export function Home() {
             ["Super Admin", "Organizations, accounts, audit logs"], ["Organization Owner", "Full business overview and billing"],
             ["Service Manager", "Requests, claims, repairs, technicians"], ["Dealer", "Sales, registrations, customer requests"],
             ["Technician", "Assigned jobs and repair updates"], ["Customer", "Products, warranty, requests, tracking"],
-            ["Organization Admin", "Team, settings, audit"], ["Public portal", "Serial lookup and request tracking"],
+            ["Organization Admin", "Team, settings, audit"], ["Finance Manager", "Verified payments, reconciliation, receipts"],
+            ["Auditor", "Read-only payments and audit logs"], ["Public portal", "Serial lookup and request tracking"],
           ].map(([t, d]) => (
             <div key={t} className="rounded-xl border border-slate-200 p-4 bg-canvas">
               <div className="font-semibold text-navy text-sm">{t}</div>
@@ -217,7 +219,8 @@ export function Home() {
             ["Is AftercareOS free to self-host?", "Yes. The code is MIT licensed and runs on Django, PostgreSQL and React with no paid services required."],
             ["Does it support multiple companies?", "Yes. Each organization is isolated at the database query level, with its own users, products and records."],
             ["Can customers check warranty without an account?", "Yes. The public customer portal lets anyone look up a serial number, submit a request and track it."],
-            ["Are payments real?", "No. Subscription plans and invoices are simulated and clearly labelled. A payment gateway is a future integration."],
+            ["Are subscription payments real?", "No. Subscription plans and invoices are simulated and clearly labelled. A payment gateway is not connected for billing."],
+            ["Can we collect customer payments through AftercareOS?", "Yes. Organisations add their own UPI QR codes and AftercareOS records only payments confirmed by a connected payment provider or a matched settlement report. No commission is deducted."],
             ["Can I export my data?", "Yes. Analytics and reports export to CSV from live database queries."],
           ].map(([q, a]) => (
             <details key={q} className="card p-4 group">
@@ -330,7 +333,7 @@ export function About() {
         <div className="card p-6 max-w-3xl space-y-4 text-sm text-slate-600 leading-relaxed">
           <p>AftercareOS replaces spreadsheets, WhatsApp follow-ups and paper job cards with one platform: product registration → warranty entitlement → service requests → warranty claims → dealer and service-centre coordination → technician repair tracking → customer notifications → analytics.</p>
           <p>It is built as a modular monolith with Django REST Framework, PostgreSQL and React. Every organization is isolated at the query level, and every role has its own dashboard and permissions.</p>
-          <p>The project is MIT licensed and designed to run with zero paid dependencies. Billing is simulated; email and WhatsApp are optional future integrations.</p>
+          <p>The project is MIT licensed and designed to run with zero paid dependencies. Subscription billing is simulated; organisation UPI collections are recorded only when a connected payment provider or a matched settlement report confirms them.</p>
           <p className="text-slate-500">Engineered by Gaurav Bachhav.</p>
         </div>
       </Section>

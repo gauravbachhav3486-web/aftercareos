@@ -20,7 +20,8 @@ class HelpArticleSerializer(serializers.ModelSerializer):
     def validate_roles(self, value):
         if not isinstance(value, list):
             raise serializers.ValidationError("Roles must be a list.")
-        allowed = {"super_admin", "org_owner", "org_admin", "service_manager", "dealer", "technician", "customer"}
+        allowed = {"super_admin", "org_owner", "org_admin", "service_manager", "dealer", "technician", "customer",
+                   "finance_manager", "auditor"}
         bad = [r for r in value if r not in allowed]
         if bad:
             raise serializers.ValidationError(f"Unknown roles: {', '.join(map(str, bad))}")
